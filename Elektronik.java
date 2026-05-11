@@ -1,20 +1,24 @@
-package base;
+public class Elektronik extends Produk {
+    int garasansi;
+    String merek;
 
-public class Elektronik extends Produk{
-
-    public Elektronik(String nama, double harga, int stok) {
+    public Elektronik(String nama, double harga, int stok, int garasansi, String merek) {
         super(nama, harga, stok);
-    }
-
-    @Override
-    public double hitungTotalBayar(int jumlah) {
+        this.garasansi = garasansi;
+        this.merek = merek;
         
     }
 
     @Override
-    public void tampilInfo() {
+    public double hitungTotalBayar(int jumlah) {
+        return hitungTotalHarga(jumlah) *0.85;
+     }
+
+     @Override
+     public void tampilInfo(){
         super.tampilInfo();
-        System.out.println("Kategori: Elektronik");
-    }
-    
+        System.out.println("garansi" + garasansi);
+        System.out.println("merek" + merek);
+     }
+
 }
